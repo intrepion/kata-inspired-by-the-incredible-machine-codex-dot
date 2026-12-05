@@ -14,3 +14,6 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm audit --audit-level=moderate
+      - name: Report authored TypeScript coverage (nonblocking)
+        continue-on-error: true
+        run: npm run test:coverage
