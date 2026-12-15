@@ -38,3 +38,16 @@ it("touch cancel can leave a design untouched and deletion returns stock through
   e.undo();
   expect(e.parts).toEqual(design);
 });
+it("leaves an empty or unknown selection unchanged and has no unlisted inventory", () => {
+  const e = new Editor(levels[0]);
+  expect(e.remaining("fan")).toBe(0);
+  expect(e.place("fan", 300, 300)).toBe(false);
+  expect(e.move("missing", 300, 300)).toBe(false);
+  e.remove("missing");
+  e.undo();
+  e.redo();
+  expect(e.parts).toEqual([]);
+  expect(e.selected).toBeNull();
+  expect(e.canUndo).toBe(false);
+  expect(e.canRedo).toBe(false);
+});
