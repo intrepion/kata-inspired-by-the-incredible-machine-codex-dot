@@ -72,4 +72,24 @@ test("scaled bench placement, capture cancellation and drag commit preserve the 
   send("pointerup", 376, 290);
   expect(capture).toBeUndefined();
   expect(savedX()).toBe(380);
+  // A tap selects without changing the design, and stale events are ignored.
+  send("pointerdown", 380, 290, part());
+  send("pointerup", 380, 290, bench, 2);
+  send("pointercancel", 380, 290, bench, 2);
+  send("lostpointercapture", 380, 290, bench, 2);
+  expect(capture).toBe(1);
+  send("pointerup", 380, 290);
+  expect(capture).toBeUndefined();
+  expect(savedX()).toBe(380);
+  send("pointerdown", 380, 290, part());
+  send("pointermove", 420, 290);
+  document.querySelector<HTMLButtonElement>("#reset")!.click();
+  expect(capture).toBeUndefined();
+  expect(part().getAttribute("transform")).toMatch(/translate\(380 290\)/);
+  expect(savedX()).toBe(380);
+  send("pointerdown", 30, 30);
+  expect(document.querySelector("#selection")!.textContent).toMatch(
+    /select a placed part/i,
+  );
+  expect(savedX()).toBe(380);
 });

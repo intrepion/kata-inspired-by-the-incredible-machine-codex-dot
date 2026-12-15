@@ -49,5 +49,11 @@ test("workshop edits and restores a design across transport modes", async () => 
   expect(el("#part-count").textContent).toBe("0 placed");
   click('[data-level="0"]');
   expect(el("#part-count").textContent).toBe("1 placed");
+  click('[data-level="1"]');
+  click('[data-kind="spring"]');
+  click("#place-center");
+  const spring = el("#bench").querySelector('g[data-id^="part-"]');
+  expect(spring?.querySelector('path[stroke="#34515a"]')).not.toBeNull();
+  expect(el("#part-count").textContent).toBe("1 placed");
   vi.unstubAllGlobals();
 });
